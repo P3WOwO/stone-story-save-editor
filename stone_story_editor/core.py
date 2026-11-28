@@ -83,7 +83,7 @@ class SJSONParser:
                         k += 1
                 raw = "".join(repaired)
                 try:
-                    return json.loads(raw)
+                    return json.loads(raw, strict=False)
                 except json.JSONDecodeError as exc:
                     raise SJSONError(f"Invalid string near position {start}: {exc}") from exc
         raise SJSONError(f"Unterminated string near position {start}")
